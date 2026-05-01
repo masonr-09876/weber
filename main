@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MP4 & MP3 Player</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 2rem;
+        display: grid;
+        place-items: center;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      .card {
+        width: min(720px, 95vw);
+        background: #1e293b;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        margin-top: 0;
+      }
+      label {
+        display: block;
+        margin: 1rem 0 0.5rem;
+        font-weight: 600;
+      }
+      input[type="url"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.65rem;
+        border-radius: 10px;
+        border: 1px solid #475569;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      button {
+        margin-top: 0.7rem;
+        padding: 0.6rem 1rem;
+        border: none;
+        border-radius: 10px;
+        background: #38bdf8;
+        color: #082f49;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      video,
+      audio {
+        width: 100%;
+        margin-top: 1rem;
+      }
+      .hint {
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>MP4 & MP3 Player</h1>
+
+      <label for="videoUrl">MP4 URL</label>
+      <input id="videoUrl" type="url" placeholder="https://example.com/video.mp4" />
+      <button id="loadVideo">Load Video</button>
+      <video id="video" controls>
+        Your browser does not support MP4 playback.
+      </video>
+
+      <label for="audioUrl">MP3 URL</label>
+      <input id="audioUrl" type="url" placeholder="https://example.com/audio.mp3" />
+      <button id="loadAudio">Load Audio</button>
+      <audio id="audio" controls>
+        Your browser does not support MP3 playback.
+      </audio>
+
+      <p class="hint">Tip: paste direct links to .mp4 and .mp3 files, then click load.</p>
+    </main>
+
+    <script>
+      const videoInput = document.getElementById("videoUrl");
+      const audioInput = document.getElementById("audioUrl");
+      const video = document.getElementById("video");
+      const audio = document.getElementById("audio");
+
+      document.getElementById("loadVideo").addEventListener("click", () => {
+        if (!videoInput.value) return;
+        video.src = videoInput.value.trim();
+        video.load();
+        video.play().catch(() => {});
+      });
+
+      document.getElementById("loadAudio").addEventListener("click", () => {
+        if (!audioInput.value) return;
+        audio.src = audioInput.value.trim();
+        audio.load();
+        audio.play().catch(() => {});
+      });
+    </script>
+  </body>
+</html>
